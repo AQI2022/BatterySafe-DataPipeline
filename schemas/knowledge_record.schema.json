@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Battery safety evidence record",
+  "type": "object",
+  "required": ["record_id", "document_id", "title", "source_url", "raw_path", "content", "evidence_text", "evidence_location", "extraction_method", "review_status"],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "document_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^https?://[^\\s/]+"},
+    "raw_path": {"type": "string", "minLength": 1},
+    "content": {"type": "string", "minLength": 1},
+    "evidence_text": {"type": "string", "minLength": 1},
+    "evidence_location": {"type": "string", "minLength": 1},
+    "extraction_method": {"const": "rule_sentence_keyword"},
+    "review_status": {"enum": ["unreviewed", "ai_reviewed", "human_reviewed"]},
+    "measured_value": {"type": ["number", "null"]},
+    "normalized_value": {"type": ["number", "null"]}
+  },
+  "additionalProperties": true
+}

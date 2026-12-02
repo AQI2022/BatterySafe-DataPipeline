@@ -1,0 +1,1 @@
+"""Battery safety data pipeline."""
